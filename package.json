@@ -1,0 +1,27 @@
+{
+  "name": "lexi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LEXI — Aide dans la Vie : assistante du quotidien (budget, démarches, santé, maison, travail, famille)",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/",
+    "build": "node scripts/build.js"
+  },
+  "keywords": [
+    "lexi",
+    "assistante",
+    "quotidien",
+    "francais"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

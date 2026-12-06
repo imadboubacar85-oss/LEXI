@@ -22,7 +22,6 @@ const EMERGENCY_PATTERNS = [
   /automutil/,
   /me faire du mal/,
   /fin a ma vie/,
-  /mourir/,
   /violence conjugale/,
   /me frappe/,
   /frappe moi/,
@@ -57,6 +56,11 @@ const CAPABILITY_PATTERNS = [
 ];
 
 const GREETING_PATTERN = /^(bonjour|salut|bonsoir|coucou|hello|hey|yo|slt|cc|bonne journee|bonne soiree)\b/;
+/**
+ * Relances courtes : « et pour les enfants ? », « sinon ? », « et après ? ».
+ * Elles n'ont de sens qu'avec le sujet de la question précédente.
+ */
+const CONTINUATION_PATTERN = /^(et|sinon|pareil|aussi|ensuite|apres|puis|dans ce cas|concretement|plus precisement)\b/;
 const THANKS_PATTERN = /^(merci|super|parfait|genial|top|nickel|impeccable|ca marche|d accord)\b/;
 
 const MULTI_WORD_BONUS = 2.5;
@@ -131,6 +135,26 @@ export function generateReply(message, { context = {} } = {}) {
 
   const scored = scoreIntents(normalized);
   const best = scored[0];
+  const lastIntent = context.lastIntentId
+    ? intents.find((intent) => intent.id === context.lastIntentId)
+    : null;
+
+  // Une relance courte reste dans le sujet précédent, sauf si elle contient
+  // une expression forte (« carte vitale ») qui indique un vrai changement.
+  const isContinuation =
+    Boolean(lastIntent) &&
+    tokens.length <= 8 &&
+    CONTINUATION_PATTERN.test(normalized) &&
+    (!best || best.score < MULTI_WORD_BONUS);
+
+  if (isContinuation) {
+    return {
+      intentId: lastIntent.id,
+      confidence: 0.6,
+      matchedKeywords: [],
+      answer: { type: 'followup', category: lastIntent.category, ...followUpAnswer(lastIntent) },
+    };
+  }
 
   if (best && best.score >= MATCH_THRESHOLD) {
     const answer = best.intent.build({ message: raw, normalized });
@@ -151,7 +175,6 @@ export function generateReply(message, { context = {} } = {}) {
     return { intentId: 'remerciement', confidence: 1, matchedKeywords: [], answer: { type: 'smalltalk', ...smallTalk.thanks() } };
   }
 
-  const lastIntent = intents.find((intent) => intent.id === context.lastIntentId);
   if (lastIntent && tokens.length <= 6) {
     return {
       intentId: lastIntent.id,

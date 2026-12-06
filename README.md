@@ -1,0 +1,2 @@
+# LEXI
+Mon assistante IA

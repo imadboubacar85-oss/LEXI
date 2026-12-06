@@ -203,7 +203,6 @@ async function handleSubmit(event) {
 
   renderUserMessage(message);
   inputEl.value = '';
-  autoResize();
   setPending(true);
   showTyping();
 
@@ -292,11 +291,6 @@ async function loadTopics() {
   renderSuggestions(topicsData.suggestions, 'Exemples de questions');
 }
 
-function autoResize() {
-  inputEl.style.height = 'auto';
-  inputEl.style.height = `${Math.min(inputEl.scrollHeight, 160)}px`;
-}
-
 function toggleSidebar(force) {
   const open = force ?? !sidebar.classList.contains('is-open');
   sidebar.classList.toggle('is-open', open);
@@ -325,7 +319,6 @@ composerEl.addEventListener('submit', handleSubmit);
 
 inputEl.addEventListener('input', () => {
   if (inputEl.value.length > MAX_LENGTH) inputEl.value = inputEl.value.slice(0, MAX_LENGTH);
-  autoResize();
 });
 
 inputEl.addEventListener('keydown', (event) => {

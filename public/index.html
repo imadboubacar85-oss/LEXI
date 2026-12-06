@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LEXI — Aide dans la Vie</title>
+    <meta
+      name="description"
+      content="LEXI t’aide au quotidien : budget, démarches administratives, santé, maison, travail, famille. Des étapes concrètes et les bons interlocuteurs."
+    />
+    <meta name="theme-color" content="#070b18" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Sujets et exemples">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-text">
+            <strong>LEXI</strong>
+            <small>Aide dans la Vie</small>
+          </span>
+        </div>
+
+        <section class="sidebar-section">
+          <h2>Par où commencer</h2>
+          <div class="categories" id="categories">
+            <span class="loading-hint">Chargement des sujets…</span>
+          </div>
+        </section>
+
+        <section class="sidebar-section sidebar-section--grow">
+          <h2 id="suggestionsTitle">Exemples de questions</h2>
+          <div class="suggestions" id="suggestions"></div>
+        </section>
+
+        <footer class="sidebar-footer">
+          <p>LEXI donne des repères généraux. Ce n’est pas un avis médical, juridique ou financier.</p>
+          <p class="urgences">Urgence vitale : <a href="tel:112">112</a> · Détresse : <a href="tel:3114">3114</a></p>
+        </footer>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-header">
+          <button
+            class="icon-button"
+            id="menuToggle"
+            type="button"
+            aria-label="Afficher les sujets"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="chat-title">
+            <h1>LEXI</h1>
+            <p>Aide dans la Vie · ton assistante du quotidien</p>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Nouvelle conversation</button>
+        </header>
+
+        <div
+          class="messages"
+          id="messages"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Conversation avec LEXI"
+        ></div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr-only" for="input">Ta question pour LEXI</label>
+          <textarea
+            id="input"
+            rows="1"
+            maxlength="1000"
+            placeholder="Écris ta question… (ex. comment faire un budget ?)"
+          ></textarea>
+          <button type="submit" id="sendButton" class="send-button">Envoyer</button>
+        </form>
+        <p class="notice">
+          LEXI ne remplace pas un professionnel. En cas de danger immédiat, appelle le
+          <a href="tel:112">112</a>.
+        </p>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
